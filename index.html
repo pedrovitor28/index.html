@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Justiça de Bolso - Home</title>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        :root {
+            --primary-dark: #FFFFFF;
+            --primary-medium: #F3F4F6;
+            --primary-light: #4B5563;
+            --accent-red: #DC2626;
+            --accent-red-dark: #B91C1C;
+            --text-light: #1F2937;
+            --text-dark: #FFFFFF;
+            --podcast-color: #EF4444;
+            --cartilha-color: #10B981;
+        }
+
+        body {
+            font-family: 'Lato', sans-serif;
+            background-color: var(--primary-dark);
+            color: var(--text-light);
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+
+        ::selection { background-color: var(--accent-red); color: var(--text-dark); }
+
+        header {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1.5rem;
+            border-bottom: 1px solid var(--primary-medium);
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h1 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--text-light);
+        }
+
+        header h1 span { color: var(--accent-red); }
+
+        nav { display: flex; gap: 1rem; margin-top: 1rem; }
+
+        nav a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 600;
+            font-family: 'Poppins', sans-serif;
+            padding: 0.6rem 0.9rem;
+            border-radius: 0.5rem;
+            transition: all 0.3s ease;
+        }
+
+        nav a:hover, nav a.active {
+            background-color: var(--primary-medium);
+            color: var(--accent-red);
+        }
+
+        main { max-width: 1200px; margin: 3rem auto; padding: 0 1.5rem; }
+
+        .section-title {
+            font-family: 'Poppins', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            color: var(--accent-red);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .intro { font-size: 1.1rem; color: var(--primary-light); margin-bottom: 2.5rem; }
+
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin-bottom: 3rem; }
+
+        .card, .content-card {
+            background-color: var(--primary-medium);
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card:hover, .content-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+        }
+
+        .card { text-align: center; align-items: center; }
+
+        .icon { font-size: 3.5rem; margin-bottom: 1rem; }
+
+        .card h3, .content-card h3 { font-family: 'Poppins', sans-serif; margin-bottom: 0.8rem; font-size: 1.4rem; }
+
+        .main-button {
+            background-color: var(--accent-red);
+            color: var(--text-dark) !important;
+            font-weight: 700;
+            font-family: 'Poppins', sans-serif;
+            padding: 0.7rem 1.4rem;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            border: none;
+            text-align: center;
+        }
+
+        .main-button:hover {
+            background-color: var(--accent-red-dark);
+            transform: translateY(-3px);
+        }
+
+        .filter-buttons { display: flex; gap: 1rem; margin-bottom: 2rem; flex-wrap: wrap; }
+
+        .filter-button {
+            background-color: var(--primary-medium);
+            border: 2px solid var(--primary-light);
+            color: var(--text-light);
+            font-weight: 700;
+            font-family: 'Poppins', sans-serif;
+            padding: 0.6rem 1.2rem;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .filter-button.active {
+            background-color: var(--accent-red);
+            color: var(--text-dark);
+            border-color: var(--accent-red);
+        }
+
+        .content-card.hidden { display: none; }
+
+        .content-media-type {
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+        }
+
+        .content-media-type.video { color: var(--accent-red); }
+        .content-media-type.podcast { color: var(--podcast-color); }
+        .content-media-type.cartilha { color: var(--cartilha-color); }
+
+        #stats { background-color: var(--accent-red); padding: 2.5rem 0; margin-bottom: 4rem; }
+
+        .stats-grid { display: flex; justify-content: space-around; flex-wrap: wrap; max-width: 1200px; margin: 0 auto; padding: 0 1.5rem; }
+
+        .stat-item { color: var(--text-dark); text-align: center; margin: 1rem; }
+
+        .stat-item .number { font-family: 'Poppins', sans-serif; font-size: 3rem; font-weight: 800; }
+
+        footer {
+            background-color: var(--primary-medium);
+            color: var(--primary-light);
+            text-align: center;
+            padding: 2rem 1rem;
+            margin-top: 4rem;
+        }
+
+        /* MODAL - AGORA VAI FUNCIONAR! */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            z-index: 9999;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal-overlay.show {
+            display: flex !important;
+        }
+
+        .modal-content {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            max-width: 600px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        .close-button {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            font-size: 2rem;
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: #999;
+        }
+
+        .close-button:hover { color: var(--accent-red); }
+
+        .form-group { margin-bottom: 1.5rem; }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--text-light);
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #ddd;
+            border-radius: 0.375rem;
+            font-size: 1rem;
+        }
+
+        .form-group textarea { resize: vertical; min-height: 100px; }
+
+        .checkbox-group {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 1.5rem;
+        }
+
+        .checkbox-group input { margin-right: 0.5rem; margin-top: 0.25rem; }
+
+        @media (max-width: 768px) {
+            header { flex-direction: column; align-items: flex-start; }
+            nav { width: 100%; flex-wrap: wrap; }
+            .grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div>
+            <h1>Justiça de <span>Bolso</span></h1>
+            <p>Seus direitos, descomplicados.</p>
+        </div>
+        <nav>
+            <a href="#inicio" class="active">Início</a>
+            <a href="#educacao">Educação</a>
+            <a href="#advocacia">Advocacia</a>
+            <a href="#ferramentas">Ferramentas</a>
+            <a href="#mediacao">Mediação</a>
+        </nav>
+    </header>
+
+    <main>
+        <section id="inicio" style="text-align:center; margin-bottom:4rem;">
+            <h2 style="font-size:3rem; font-weight:800; margin-bottom:1rem;">Justiça Acessível, Na Sua Mão.</h2>
+            <p style="max-width:700px; margin:0 auto; font-size:1.2rem; color:var(--primary-light);">Democratizando o acesso aos seus direitos com educação jurídica clara e ferramentas práticas.</p>
+        </section>
+        
+        <section id="stats">
+            <div class="stats-grid">
+                <div class="stat-item"><div class="number">10K+</div><div class="label">Clientes Satisfeitos</div></div>
+                <div class="stat-item"><div class="number">500+</div><div class="label">Advogados Parceiros</div></div>
+                <div class="stat-item"><div class="number">95%</div><div class="label">Taxa de Resolução</div></div>
+                <div class="stat-item"><div class="number">24/7</div><div class="label">Suporte Online</div></div>
+            </div>
+        </section>
+
+        <section id="educacao">
+            <h2 class="section-title"><span>📖</span> Pilar Educação</h2>
+            <p class="intro">Aprenda seus direitos de forma simples através de vídeos, podcasts e cartilhas.</p>
+
+            <div class="filter-buttons">
+                <button class="filter-button active" onclick="filtrar('all')">Todos</button>
+                <button class="filter-button" onclick="filtrar('video')">Vídeos</button>
+                <button class="filter-button" onclick="filtrar('podcast')">Podcasts</button>
+                <button class="filter-button" onclick="filtrar('cartilha')">Cartilhas</button>
+            </div>
+
+            <div class="grid" id="conteudo">
+                <div class="content-card" data-type="video">
+                    <div class="content-media-type video">🎥 VÍDEO</div>
+                    <h3>Direitos Trabalhistas: Demissão sem Justa Causa</h3>
+                    <p>Guia rápido sobre verbas rescisórias e direitos na demissão sem justa causa.</p>
+                    <a href="https://www.youtube.com/watch?v=4EN9Oj0etRM" class="main-button" target="_blank">Assistir Vídeo</a>
+                </div>
+
+                <div class="content-card" data-type="video">
+                    <div class="content-media-type video">🎥 VÍDEO</div>
+                    <h3>Compras Online Seguras</h3>
+                    <p>Dicas essenciais para proteger seus dados e garantir seus direitos.</p>
+                    <a href="https://www.youtube.com/watch?v=8xPTsJvHCSc" class="main-button" target="_blank">Assistir Vídeo</a>
+                </div>
+
+                <div class="content-card" data-type="podcast">
+                    <div class="content-media-type podcast">🎙️ PODCAST</div>
+                    <h3>Novas Regras da Aposentadoria</h3>
+                    <p>O que mudou e como planejar sua aposentadoria.</p>
+                    <a href="https://www.youtube.com/watch?v=BOIELT_XH7E" class="main-button" target="_blank">Ouvir Podcast</a>
+                </div>
+
+                <div class="content-card" data-type="podcast">
+                    <div class="content-media-type podcast">🎙️ PODCAST</div>
+                    <h3>Guarda Compartilhada e Pensão</h3>
+                    <p>Discussão sobre guarda compartilhada e cálculo de pensão.</p>
+                    <a href="https://www.youtube.com/watch?v=b8UHWjp2N0k" class="main-button" target="_blank">Ouvir Podcast</a>
+                </div>
+
+                <div class="content-card" data-type="cartilha">
+                    <div class="content-media-type cartilha">📄 CARTILHA</div>
+                    <h3>Cartilha do Consumidor (MJ)</h3>
+                    <p>Código de Defesa do Consumidor explicado de forma didática.</p>
+                    <a href="https://www.defesadoconsumidor.gov.br/images/manuais/vol_01_cartilha.pdf" class="main-button" target="_blank">Baixar PDF</a>
+                </div>
+
+                <div class="content-card" data-type="cartilha">
+                    <div class="content-media-type cartilha">📄 CARTILHA</div>
+                    <h3>Cartilha Direito do Consumidor (TJDFT)</h3>
+                    <p>Guia prático sobre empréstimos, cartões e planos de saúde.</p>
+                    <a href="https://www.tjdft.jus.br/consultas/publicacoes/cartilhas/CartilhaDireitodoConsumidor.pdf" class="main-button" target="_blank">Baixar PDF</a>
+                </div>
+
+                <div class="content-card" data-type="cartilha">
+                    <div class="content-media-type cartilha">📄 MODELO</div>
+                    <h3>Petição: Ação Indenizatória</h3>
+                    <p>Modelo completo de petição para ação de indenização por danos.</p>
+                    <button class="main-button" onclick="abrirModal()">Solicitar Documento</button>
+                </div>
+
+                <div class="content-card" data-type="cartilha">
+                    <div class="content-media-type cartilha">📄 MODELO</div>
+                    <h3>Petição: Investigação de Paternidade</h3>
+                    <p>Modelo para ação de investigação de paternidade com alimentos.</p>
+                    <button class="main-button" onclick="abrirModal()">Solicitar Documento</button>
+                </div>
+
+                <div class="content-card" data-type="cartilha">
+                    <div class="content-media-type cartilha">📄 MODELO</div>
+                    <h3>Petição: Ação de Alimentos</h3>
+                    <p>Modelo completo de petição inicial para ação de alimentos.</p>
+                    <button class="main-button" onclick="abrirModal()">Solicitar Documento</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="advocacia">
+            <h2 class="section-title"><span>🤝</span> Pilar Advocacia Voluntária</h2>
+            <p class="intro">Conectamos você com advogados dispostos a oferecer suporte gratuito (Pro Bono) ou a custos simbólicos para casos de baixa complexidade.</p>
+
+            <div style="background-color: var(--primary-medium); border-radius: 0.75rem; padding: 1.8rem; max-width: 650px; margin-bottom: 3rem; box-shadow: 0 6px 15px rgba(0,0,0,0.1);">
+                <h3 style="font-family: 'Poppins', sans-serif; font-size: 1.7rem; color: var(--accent-red); margin-top: 0;">Como funciona?</h3>
+                <p>Nossa plataforma conecta cidadãos a advogados voluntários. O foco é na orientação e resolução extrajudicial de conflitos.</p>
+                <ul style="padding-left: 1.5rem; margin-bottom: 1.5rem;">
+                    <li>A primeira análise é sempre <strong>gratuita</strong> e online.</li>
+                    <li>Foco em áreas como Direito do Consumidor, Direito de Família (casos simples) e pequenas causas.</li>
+                    <li>Não há garantia de patrocínio integral em casos judiciais complexos.</li>
+                </ul>
+                <button class="main-button" onclick="abrirModal()">Solicitar Ajuda Jurídica</button>
+            </div>
+
+            <h3 style="font-family: 'Poppins', sans-serif; font-size: 1.8rem; margin-bottom: 1.5rem; color: var(--text-light); border-bottom: 2px solid var(--accent-red); padding-bottom: 0.5rem; max-width: 350px;">Advogados em Destaque</h3>
+
+            <div class="grid">
+                <div style="background-color: var(--primary-medium); border-radius: 0.75rem; padding: 1.5rem; box-shadow: 0 6px 15px rgba(0,0,0,0.1); display: flex; align-items: center; gap: 1.5rem; transition: transform 0.3s ease;">
+                    <div style="background-color: var(--accent-red); color: white; font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 1.8rem; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">MA</div>
+                    <div style="flex-grow: 1;">
+                        <h4 style="font-family: 'Poppins', sans-serif; margin: 0; font-size: 1.5rem;">Marina Almeida</h4>
+                        <div style="font-size: 0.9rem; color: var(--primary-light); margin-top: 0.2rem;">OAB/SP 123.456</div>
+                        <div style="margin-top: 0.8rem; display: flex; gap: 0.6rem; flex-wrap: wrap;">
+                            <span style="background-color: var(--accent-red); color: white; padding: 0.3rem 0.8rem; border-radius: 9999px; font-size: 0.8rem; font-weight: 700;">Consumidor</span>
+                            <span style="background-color: var(--accent-red); color: white; padding: 0.3rem 0.8rem; border-radius: 9999px; font-size: 0.8rem; font-weight: 700;">Trabalhista</span>
+                        </div>
+                        <div style="margin-top: 0.8rem; color: var(--accent-red);">⭐⭐⭐⭐⭐ <span style="color: var(--primary-light);">(5.0)</span></div>
+                    </div>
+                </div>
+
+                <div style="background-color: var(--primary-medium); border-radius: 0.75rem; padding: 1.5rem; box-shadow: 0 6px 15px rgba(0,0,0,0.1); display: flex; align-items: center; gap: 1.5rem; transition: transform 0.3s ease;">
+                    <div style="background-color: var(--accent-red); color: white; font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 1.8rem; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">RS</div>
+                    <div style="flex-grow: 1;">
+                        <h4 style="font-family: 'Poppins', sans-serif; margin: 0; font-size: 1.5rem;">Ricardo Souza</h4>
+                        <div style="font-size: 0.9rem; color: var(--primary-light); margin-top: 0.2rem;">OAB/RJ 987.654</div>
+                        <div style="margin-top: 0.8rem; display: flex; gap: 0.6rem; flex-wrap: wrap;">
+                            <span style="background-color: var(--accent-red); color: white; padding: 0.3rem 0.8rem; border-radius: 9999px; font-size: 0.8rem; font-weight: 700;">Família</span>
+                            <span style="background-color: var(--accent-red); color: white; padding: 0.3rem 0.8rem; border-radius: 9999px; font-size: 0.8rem; font-weight: 700;">Cível</span>
+                        </div>
+                        <div style="margin-top: 0.8rem; color: var(--accent-red);">⭐⭐⭐⭐ <span style="color: var(--primary-light);">(4.5)</span></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="ferramentas" style="margin-top:4rem;">
+            <h2 class="section-title"><span>⚙️</span> Pilar Ferramentas e Petições</h2>
+            <p class="intro">Gere documentos básicos e faça cálculos jurídicos simples de forma autônoma e gratuita.</p>
+
+            <h3 style="font-family: 'Poppins', sans-serif; font-size: 1.8rem; margin-bottom: 1.5rem; color: var(--text-light); border-bottom: 2px solid var(--accent-red); padding-bottom: 0.5rem; max-width: 350px;">Ferramentas</h3>
+            <div class="grid">
+                <div class="card">
+                    <div class="icon">🧮</div>
+                    <h3>Calculadora de Horas Extras</h3>
+                    <p>Calcule o valor exato das horas extras devidas (com adicional noturno e feriados).</p>
+                    <a href="https://calculojuridico.com.br/calculadora-horas-extras/" class="main-button" target="_blank">Acessar Calculadora</a>
+                </div>
+                <div class="card">
+                    <div class="icon">⚖️</div>
+                    <h3>Calculadora de Pensão Alimentícia</h3>
+                    <p>Calcule uma estimativa da pensão a ser paga com base nos rendimentos e despesas.</p>
+                    <a href="https://legislamos.com.br/calculadora-de-pensao-alimenticia" class="main-button" target="_blank">Iniciar Simulação</a>
+                </div>
+                <div class="card">
+                    <div class="icon">⏳</div>
+                    <h3>Simulador de Aposentadoria</h3>
+                    <p>Ferramenta oficial do INSS para simular o tempo de contribuição e data de aposentadoria.</p>
+                    <a href="https://www.gov.br/pt-br/servicos/simular-aposentadoria" class="main-button" target="_blank">Iniciar Simulação</a>
+                </div>
+            </div>
+
+            <h3 style="font-family: 'Poppins', sans-serif; font-size: 1.8rem; margin-top: 3rem; margin-bottom: 1.5rem; color: var(--text-light); border-bottom: 2px solid var(--accent-red); padding-bottom: 0.5rem; max-width: 350px;">Petições e Modelos</h3>
+            <div class="grid">
+                <div style="background-color: var(--primary-medium); border-radius: 0.75rem; padding: 1.8rem; box-shadow: 0 6px 15px rgba(0,0,0,0.1); display: flex; flex-direction: column;">
+                    <h4 style="font-size: 1.3rem; margin-top: 0; margin-bottom: 0.8rem;">Modelo: Carta de Reclamação ao PROCON</h4>
+                    <p style="flex-grow: 1; margin-bottom: 1.5rem; color: var(--primary-light);">Modelo de carta formal para apresentar queixa contra empresas e fornecedores de serviços.</p>
+                    <button class="main-button" onclick="abrirModal()">Solicitar Ajuda Jurídica</button>
+                </div>
+                <div style="background-color: var(--primary-medium); border-radius: 0.75rem; padding: 1.8rem; box-shadow: 0 6px 15px rgba(0,0,0,0.1); display: flex; flex-direction: column;">
+                    <h4 style="font-size: 1.3rem; margin-top: 0; margin-bottom: 0.8rem;">Modelo: Pedido de Liminar Simples</h4>
+                    <p style="flex-grow: 1; margin-bottom: 1.5rem; color: var(--primary-light);">Modelo básico de petição inicial para casos de Juizado Especial Cível (Pequenas Causas).</p>
+                    <button class="main-button" onclick="abrirModal()">Solicitar Ajuda Jurídica</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="mediacao" style="margin-top:4rem;">
+            <h2 class="section-title"><span>🕊️</span> Pilar Mediação e Conciliação</h2>
+            <p style="font-size: 1.1rem; color: var(--primary-light); max-width: 800px; margin-bottom: 1.5rem;">A mediação é uma forma amigável e mais rápida de resolver conflitos, sem a necessidade de um longo processo judicial. Nosso foco é a solução consensual.</p>
+
+            <h3 style="font-family: 'Poppins', sans-serif; font-size: 1.8rem; margin-top: 3rem; margin-bottom: 1.5rem; color: var(--text-light); border-bottom: 2px solid var(--accent-red); padding-bottom: 0.5rem; max-width: 350px;">Vantagens da Mediação</h3>
+            <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; margin-bottom: 4rem;">
+                <div style="text-align: center; padding: 1.5rem; min-width: 250px; flex: 1 1 30%; background-color: var(--primary-medium); border-radius: 0.75rem; box-shadow: 0 6px 15px rgba(0,0,0,0.1);">
+                    <div style="font-family: 'Poppins', sans-serif; font-size: 3.5rem; font-weight: 800; color: var(--accent-red); margin-bottom: 0.8rem;">1</div>
+                    <h4 style="font-family: 'Poppins', sans-serif; font-size: 1.4rem; margin: 0 0 0.6rem 0;">Rapidez</h4>
+                    <p style="color: var(--primary-light);">Resolução em semanas, não em anos.</p>
+                </div>
+                <div style="text-align: center; padding: 1.5rem; min-width: 250px; flex: 1 1 30%; background-color: var(--primary-medium); border-radius: 0.75rem; box-shadow: 0 6px 15px rgba(0,0,0,0.1);">
+                    <div style="font-family: 'Poppins', sans-serif; font-size: 3.5rem; font-weight: 800; color: var(--accent-red); margin-bottom: 0.8rem;">2</div>
+                    <h4 style="font-family: 'Poppins', sans-serif; font-size: 1.4rem; margin: 0 0 0.6rem 0;">Custo-Benefício</h4>
+                    <p style="color: var(--primary-light);">Gasto reduzido em comparação com processos judiciais.</p>
+                </div>
+                <div style="text-align: center; padding: 1.5rem; min-width: 250px; flex: 1 1 30%; background-color: var(--primary-medium); border-radius: 0.75rem; box-shadow: 0 6px 15px rgba(0,0,0,0.1);">
+                    <div style="font-family: 'Poppins', sans-serif; font-size: 3.5rem; font-weight: 800; color: var(--accent-red); margin-bottom: 0.8rem;">3</div>
+                    <h4 style="font-family: 'Poppins', sans-serif; font-size: 1.4rem; margin: 0 0 0.6rem 0;">Confidencialidade</h4>
+                    <p style="color: var(--primary-light);">O processo é privado e não gera registro público.</p>
+                </div>
+            </div>
+
+            <button class="main-button" style="display: block; max-width: 350px; margin: 0 auto 3rem auto;" onclick="abrirModal()">Solicitar Mediação Online</button>
+        </section>
+    </main>
+
+    <footer>
+        <p>Justiça de Bolso - Plataforma de acesso à informação jurídica.</p>
+        <p style="font-size:0.8rem; margin-top:1rem;">&copy; 2024 Todos os direitos reservados.</p>
+    </footer>
+
+    <!-- MODAL DO FORMULÁRIO -->
+    <div class="modal-overlay" id="modal">
+        <div class="modal-content">
+            <button class="close-button" onclick="fecharModal()">&times;</button>
+            <h2 style="color:var(--accent-red); margin-bottom:1rem;">Solicitar Ajuda Jurídica</h2>
+            <p style="margin-bottom:1.5rem; color:#666;">Preencha o formulário e entraremos em contato em até 48 horas.</p>
+
+            <form name="ajuda-juridica" method="POST" data-netlify="true">
+                <input type="hidden" name="form-name" value="ajuda-juridica">
+                
+                <div class="form-group">
+                    <label>Nome Completo *</label>
+                    <input type="text" name="nome" required>
+                </div>
+
+                <div class="form-group">
+                    <label>E-mail *</label>
+                    <input type="email" name="email" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Telefone (WhatsApp) *</label>
+                    <input type="tel" name="telefone" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Área do Direito *</label>
+                    <select name="area" required>
+                        <option value="">Selecione...</option>
+                        <option value="consumidor">Direito do Consumidor</option>
+                        <option value="familia">Direito de Família</option>
+                        <option value="trabalhista">Direito do Trabalho</option>
+                        <option value="civel">Direito Cível</option>
+                        <option value="outra">Outra</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Descreva seu Problema *</label>
+                    <textarea name="descricao" maxlength="500" required></textarea>
+                </div>
+
+                <div class="checkbox-group">
+                    <input type="checkbox" id="aceite" required>
+                    <label for="aceite">Concordo com os Termos de Uso e entendo que este é um pedido de análise.</label>
+                </div>
+
+                <button type="submit" class="main-button" style="width:100%;">Enviar Solicitação</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Filtro de conteúdo
+        function filtrar(tipo) {
+            const cards = document.querySelectorAll('.content-card');
+            const botoes = document.querySelectorAll('.filter-button');
+            
+            botoes.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            cards.forEach(card => {
+                if (tipo === 'all' || card.getAttribute('data-type') === tipo) {
+                    card.classList.remove('hidden');
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
+        }
+
+        // Modal
+        function abrirModal() {
+            document.getElementById('modal').classList.add('show');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function fecharModal() {
+            document.getElementById('modal').classList.remove('show');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Fechar ao clicar fora
+        document.getElementById('modal').addEventListener('click', function(e) {
+            if (e.target === this) fecharModal();
+        });
+
+        // Fechar com ESC
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') fecharModal();
+        });
+    </script>
+</body>
+</html>
